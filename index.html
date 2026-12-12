@@ -30,15 +30,20 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
       background-color: var(--bg-primary);
       color: var(--text-main);
       line-height: 1.6;
       overflow-x: hidden;
+      padding-bottom: 76px;
       background-image:
-        radial-gradient(circle at 15% 10%, rgba(245, 185, 66, 0.08), transparent 35%),
-        radial-gradient(circle at 85% 25%, rgba(16, 185, 129, 0.08), transparent 35%),
+        radial-gradient(circle at 15% 10%, rgba(245, 185, 66, 0.09), transparent 35%),
+        radial-gradient(circle at 85% 25%, rgba(16, 185, 129, 0.09), transparent 35%),
         radial-gradient(circle at 50% 80%, rgba(245, 185, 66, 0.05), transparent 45%);
     }
 
@@ -54,15 +59,44 @@
       padding: 0 18px;
     }
 
+    /* Live Promo Ticker */
+    .promo-ticker {
+      background: linear-gradient(90deg, rgba(245, 185, 66, 0.14), rgba(16, 185, 129, 0.14), rgba(245, 185, 66, 0.14));
+      border-bottom: 1px solid rgba(245, 185, 66, 0.2);
+      padding: 7px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      gap: 36px;
+      animation: tickerMove 26s linear infinite;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--gold-light);
+    }
+
+    .ticker-track span i {
+      color: var(--emerald);
+      font-style: normal;
+      margin-right: 4px;
+    }
+
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
     /* Header */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(7, 10, 18, 0.88);
+      background: rgba(7, 10, 18, 0.9);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-color);
-      padding: 14px 0;
+      padding: 13px 0;
     }
 
     .nav-bar {
@@ -113,7 +147,7 @@
 
     /* Hero Section */
     .hero {
-      padding: 46px 0 36px;
+      padding: 40px 0 30px;
       text-align: center;
     }
 
@@ -128,7 +162,7 @@
       border-radius: 999px;
       font-size: 0.92rem;
       font-weight: 600;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .pulse-dot {
@@ -147,10 +181,10 @@
     }
 
     .hero h1 {
-      font-size: clamp(1.9rem, 4.5vw, 3.1rem);
+      font-size: clamp(1.9rem, 4.5vw, 3.05rem);
       font-weight: 800;
-      line-height: 1.25;
-      margin-bottom: 14px;
+      line-height: 1.24;
+      margin-bottom: 12px;
     }
 
     .hero h1 .highlight {
@@ -161,9 +195,35 @@
 
     .hero p.subtitle {
       max-width: 720px;
-      margin: 0 auto 24px;
+      margin: 0 auto 22px;
       color: var(--text-muted);
-      font-size: 1.08rem;
+      font-size: 1.06rem;
+    }
+
+    /* Quick Jump Nav */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .quick-pill {
+      background: rgba(18, 26, 46, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-main);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .quick-pill:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+      background: rgba(245, 185, 66, 0.12);
     }
 
     /* Countdown & Invite Bar */
@@ -172,7 +232,7 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 14px;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .status-box {
@@ -188,7 +248,7 @@
 
     .status-box strong {
       color: var(--gold);
-      font-size: 1.08rem;
+      font-size: 1.05rem;
     }
 
     .copy-mini-btn {
@@ -213,6 +273,7 @@
       flex-direction: column;
       align-items: center;
       gap: 14px;
+      margin-bottom: 28px;
     }
 
     .btn-primary-large {
@@ -222,9 +283,9 @@
       gap: 10px;
       background: linear-gradient(135deg, #ffd466 0%, #f5b942 50%, #d48c14 100%);
       color: #070a12;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 800;
-      padding: 16px 36px;
+      padding: 15px 34px;
       border-radius: 14px;
       box-shadow: 0 10px 30px rgba(245, 185, 66, 0.35);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -255,14 +316,52 @@
       word-break: break-all;
     }
 
+    /* Prize Highlight Cards */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .highlight-card {
+      background: linear-gradient(160deg, rgba(245, 185, 66, 0.11), rgba(18, 26, 46, 0.95));
+      border: 1px solid rgba(245, 185, 66, 0.32);
+      border-radius: 15px;
+      padding: 16px;
+      text-align: left;
+    }
+
+    .highlight-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--emerald);
+      margin-bottom: 6px;
+    }
+
+    .highlight-card h3 {
+      font-size: 1.25rem;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+
+    .highlight-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
     /* Section Headings */
     .section {
-      padding: 36px 0;
+      padding: 34px 0;
     }
 
     .section-header {
       text-align: center;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .section-tag {
@@ -278,7 +377,7 @@
     }
 
     .section-header h2 {
-      font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+      font-size: clamp(1.5rem, 3.2vw, 2.15rem);
       font-weight: 800;
       color: #fff;
     }
@@ -287,6 +386,44 @@
       color: var(--text-muted);
       max-width: 650px;
       margin: 6px auto 0;
+    }
+
+    /* 3 Steps Guide */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 15px;
+      padding: 20px;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #070a12;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .step-card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .step-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
     }
 
     /* Cards & Grids */
@@ -324,8 +461,26 @@
       font-weight: 700;
     }
 
+    tr.popular-row td {
+      background: rgba(245, 185, 66, 0.09);
+      border-top: 1px solid rgba(245, 185, 66, 0.32);
+      border-bottom: 1px solid rgba(245, 185, 66, 0.32);
+    }
+
     tr:hover td {
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .tag-best {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--gold);
+      color: #070a12;
+      vertical-align: middle;
     }
 
     .bonus-val {
@@ -333,8 +488,34 @@
       font-weight: 700;
     }
 
+    /* Accordion for Terms */
+    .accordion-btn {
+      width: 100%;
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(245, 185, 66, 0.28);
+      color: var(--gold-light);
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .accordion-panel {
+      display: none;
+      padding: 12px 6px 4px;
+    }
+
+    .accordion-panel.open {
+      display: block;
+    }
+
     .rules-list {
-      margin-top: 16px;
       padding-left: 20px;
       color: var(--text-muted);
       font-size: 0.94rem;
@@ -375,7 +556,7 @@
     }
 
     .prize-item strong {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       color: var(--gold-light);
     }
 
@@ -431,6 +612,24 @@
     }
 
     /* Manager Contact Section */
+    .inquiry-box {
+      background: var(--bg-card);
+      border: 1px dashed rgba(16, 185, 129, 0.45);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .inquiry-box p {
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
     .contact-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -532,9 +731,56 @@
       font-size: 0.9rem;
     }
 
+    /* Sticky Mobile Action Bar */
+    .sticky-mobile-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 120;
+      background: rgba(7, 10, 18, 0.95);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(245, 185, 66, 0.35);
+      padding: 10px 14px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .sticky-btn-main {
+      flex: 1.5;
+      background: linear-gradient(135deg, #ffd466, #f5b942);
+      color: #070a12;
+      font-weight: 800;
+      padding: 11px 12px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 0.96rem;
+    }
+
+    .sticky-btn-support {
+      flex: 1;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+      font-weight: 700;
+      padding: 11px 10px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 0;
+      }
+      .sticky-mobile-bar {
+        display: none;
+      }
+    }
+
     .toast {
       position: fixed;
-      bottom: 22px;
+      bottom: 76px;
       right: 22px;
       background: #10b981;
       color: #070a12;
@@ -549,6 +795,12 @@
       z-index: 999;
     }
 
+    @media (min-width: 768px) {
+      .toast {
+        bottom: 24px;
+      }
+    }
+
     .toast.show {
       opacity: 1;
       transform: translateY(0);
@@ -556,6 +808,20 @@
   </style>
 </head>
 <body>
+
+  <!-- Live Promo Ticker -->
+  <div class="promo-ticker">
+    <div class="ticker-track">
+      <span><i>&#9733;</i> প্রথম জমায় ৪৭% পর্যন্ত বোনাস সক্রিয়</span>
+      <span><i>&#9733;</i> প্রতিদিন ৳৩০০+ জমায় লাকি হুইল ও iPhone 17 Pro Max সুযোগ</span>
+      <span><i>&#9733;</i> অ্যাপ ডাউনলোড ও লগইনে সর্বোচ্চ ৳১,৭৭৭ ফ্রি বোনাস</span>
+      <span><i>&#9733;</i> VIP ইনভাইট কোড: DVN4026</span>
+      <span><i>&#9733;</i> প্রথম জমায় ৪৭% পর্যন্ত বোনাস সক্রিয়</span>
+      <span><i>&#9733;</i> প্রতিদিন ৳৩০০+ জমায় লাকি হুইল ও iPhone 17 Pro Max সুযোগ</span>
+      <span><i>&#9733;</i> অ্যাপ ডাউনলোড ও লগইনে সর্বোচ্চ ৳১,৭৭৭ ফ্রি বোনাস</span>
+      <span><i>&#9733;</i> VIP ইনভাইট কোড: DVN4026</span>
+    </div>
+  </div>
 
   <!-- Header -->
   <header>
@@ -586,9 +852,17 @@
         Bet177-এ যুক্ত হয়ে উপভোগ করুন সর্বোচ্চ ৳৩৭,৭৭৭ পর্যন্ত ওয়েলকাম বোনাস, দৈনিক ডিপোজিট লাকি হুইল এবং অ্যাপ ডাউনলোডে ফ্রি রেড প্যাকেট।
       </p>
 
+      <!-- Quick Jump Links -->
+      <div class="quick-nav">
+        <a href="#first-deposit" class="quick-pill">প্রথম জমা বোনাস</a>
+        <a href="#daily-offers" class="quick-pill">লাকি হুইল ও অ্যাপ</a>
+        <a href="#how-to-start" class="quick-pill">শুরুর নিয়ম</a>
+        <a href="#manager-contact" class="quick-pill">ম্যানেজার যোগাযোগ</a>
+      </div>
+
       <div class="status-strip">
         <div class="status-box">
-          <span>অফার সময়সীমা:</span>
+          <span>VIP স্লট উইন্ডো:</span>
           <strong id="countdown">১৪:৫৯</strong>
         </div>
         <div class="status-box">
@@ -609,11 +883,62 @@
           <button class="copy-mini-btn" onclick="copyText('http://www.bet17701.com/?r=dvn4026', 'অফিশিয়াল লিংক কপি হয়েছে!')">লিংক কপি</button>
         </div>
       </div>
+
+      <!-- Prize Highlight Cards -->
+      <div class="highlights-grid">
+        <div class="highlight-card">
+          <span class="highlight-badge">মেগা পুরস্কার</span>
+          <h3>iPhone 17 Pro Max</h3>
+          <p>প্রতিদিন ৳৩০০+ জমায় লাকি ড্র-তে অংশ নিয়ে জেতার সুযোগ।</p>
+        </div>
+        <div class="highlight-card">
+          <span class="highlight-badge">লাকি হুইল ক্যাশ</span>
+          <h3>৳৭ – ৳৭৭,৭৭৭</h3>
+          <p>দৈনিক ফ্রি স্পিন থেকে নগদ পুরস্কার (মাত্র ১X টার্নওভার)।</p>
+        </div>
+        <div class="highlight-card">
+          <span class="highlight-badge">প্রথম জমা</span>
+          <h3>৪৭% পর্যন্ত বোনাস</h3>
+          <p>সর্বোচ্চ ৳৩৭,৭৭৭ পর্যন্ত বোনাস স্লট ও ফিশিং গেমের জন্য।</p>
+        </div>
+        <div class="highlight-card">
+          <span class="highlight-badge">অ্যাপ ফ্রি</span>
+          <h3>৳১,৭৭৭ পর্যন্ত</h3>
+          <p>অ্যাপ ডাউনলোড ও লগইনে ফ্রি বোনাস এবং ডেইলি রেড প্যাকেট।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to Start in 3 Steps -->
+  <section class="section" id="how-to-start">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">সহজ শুরু</span>
+        <h2>মাত্র ৩ ধাপে বোনাস ও অফারে যুক্ত হোন</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">১</div>
+          <h3>অফিশিয়াল লিংকে প্রবেশ ও নিবন্ধন</h3>
+          <p>রেফারেল লিংকে গিয়ে অ্যাকাউন্ট তৈরি ও লগইন সম্পন্ন করুন।</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">২</div>
+          <h3>পছন্দমতো জমা ও বোনাস নির্বাচন</h3>
+          <p>প্রথম ডিপোজিটে "প্রথম জমা প্রচার" অথবা দৈনিক ৳৩০০+ জমা দিন।</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">৩</div>
+          <h3>গেম খেলুন ও পুরস্কার দাবি করুন</h3>
+          <p>নির্ধারিত টার্নওভার ও পুরস্কার কেন্দ্র থেকে বোনাস বা লটারি দাবি করুন।</p>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- Offer 01: First Deposit Bonus -->
-  <section class="section">
+  <section class="section" id="first-deposit">
     <div class="container">
       <div class="section-header">
         <span class="section-tag">অফার ০১ • ওয়েলকাম বোনাস</span>
@@ -636,20 +961,42 @@
               <tr><td>৳১০০+</td><td class="bonus-val">৳৪৭</td><td>৩০X</td><td>স্লট ও ফিশিং গেম</td></tr>
               <tr><td>৳২০০+</td><td class="bonus-val">৳৭৭</td><td>৩০X</td><td>স্লট ও ফিশিং গেম</td></tr>
               <tr><td>৳৫০০+</td><td class="bonus-val">৳১৭৭</td><td>৩০X</td><td>স্লট ও ফিশিং গেম</td></tr>
-              <tr><td>৳১,০০০+</td><td class="bonus-val">৳২৭৭</td><td>৩০X</td><td>স্লট ও ফিশিং গেম</td></tr>
+              <tr class="popular-row">
+                <td>৳১,০০০+ <span class="tag-best">জনপ্রিয়</span></td>
+                <td class="bonus-val">৳২৭৭</td>
+                <td>৩০X</td>
+                <td>স্লট ও ফিশিং গেম</td>
+              </tr>
               <tr><td>৳৫,০০০+</td><td class="bonus-val">৳১,৫৭৭</td><td>৩০X</td><td>স্লট ও ফিশিং গেম</td></tr>
-              <tr><td>৳১০,০০০+</td><td class="bonus-val">৳২,৭৭৭</td><td>৩০X</td><td>স্লট ও ফিশিং গেম</td></tr>
+              <tr class="popular-row">
+                <td>৳১০,০০০+ <span class="tag-best">ভিআইপি</span></td>
+                <td class="bonus-val">৳২,৭৭৭</td>
+                <td>৩০X</td>
+                <td>স্লট ও ফিশিং গেম</td>
+              </tr>
               <tr><td>৳৫০,০০০+</td><td class="bonus-val">৳১৭,৭৭৭</td><td>৩০X</td><td>স্লট ও ফিশিং গেম</td></tr>
-              <tr><td>৳১,০০,০০০+</td><td class="bonus-val">৳৩৭,৭৭৭</td><td>৩০X</td><td>স্লট ও ফিশিং গেম</td></tr>
+              <tr class="popular-row">
+                <td>৳১,০০,০০০+ <span class="tag-best">সর্বোচ্চ</span></td>
+                <td class="bonus-val">৳৩৭,৭৭৭</td>
+                <td>৩০X</td>
+                <td>স্লট ও ফিশিং গেম</td>
+              </tr>
             </tbody>
           </table>
         </div>
 
-        <ul class="rules-list">
-          <li><strong>অংশগ্রহণের ধাপ:</strong> নিবন্ধন &gt; লগইন &gt; জমা। প্রথম জমার সময় "প্রথম জমা প্রচার" নির্বাচন করুন।</li>
-          <li>বোনাস নেওয়ার পর নাম বা ব্যাংক অ্যাকাউন্ট পরিবর্তন করা যাবে না এবং প্রতিটি সদস্য একবারই বোনাস নিতে পারবেন।</li>
-          <li>এই বোনাস শুধুমাত্র স্লট মেশিন এবং মাছ ধরার (ফিশিং) গেমের ক্ষেত্রে প্রযোজ্য।</li>
-        </ul>
+        <button type="button" class="accordion-btn" onclick="toggleAccordion('terms-deposit', this)">
+          <span>প্রথম জমা বোনাসের নিয়ম ও শর্তাবলী দেখুন</span>
+          <span>+</span>
+        </button>
+        <div id="terms-deposit" class="accordion-panel">
+          <ul class="rules-list">
+            <li><strong>অংশগ্রহণের ধাপ:</strong> নিবন্ধন &gt; লগইন &gt; জমা। প্রথম জমার সময় "প্রথম জমা প্রচার" নির্বাচন করুন।</li>
+            <li>বোনাস পাওয়ার পর নাম বা ব্যাংক অ্যাকাউন্ট পরিবর্তন করা যাবে না; অন্যথায় বোনাস বাতিল হতে পারে।</li>
+            <li>প্রতিটি সদস্য একবারই বোনাস নিতে পারবেন; একই IP ঠিকানা বা ব্যাংক কার্ডের পুনরাবৃত্তি হলে বোনাস ও মুনাফা বাজেয়াপ্ত হতে পারে।</li>
+            <li>এই প্রচারমূলক বোনাস শুধুমাত্র স্লট মেশিন এবং মাছ ধরার (ফিশিং) গেমের ক্ষেত্রে প্রযোজ্য।</li>
+          </ul>
+        </div>
 
         <div style="text-align:center;">
           <a href="http://www.bet17701.com/?r=dvn4026" target="_blank" rel="noopener noreferrer" class="btn-card-cta">
@@ -661,7 +1008,7 @@
   </section>
 
   <!-- Offer 02 & 03: Daily Lottery & App Download -->
-  <section class="section">
+  <section class="section" id="daily-offers">
     <div class="container two-col-grid">
 
       <!-- Daily Deposit Lottery -->
@@ -687,11 +1034,18 @@
           </div>
         </div>
 
-        <ul class="rules-list">
-          <li>অ্যাকাউন্টে লগইন করে <strong>(প্রোফাইল &gt; পুরস্কার কেন্দ্র &gt; দাবি)</strong> অপশনে ক্লিক করুন।</li>
-          <li>চাকা ঘূর্ণন থেকে প্রাপ্ত বোনাস মাত্র <strong>১X বেটিং টার্নওভার</strong> সম্পন্ন করেই উত্তোলন করা যাবে।</li>
-          <li>লটারির সুযোগ শুধুমাত্র সেদিনের জন্য বৈধ; পরের দিন স্বয়ংক্রিয়ভাবে রিসেট হবে।</li>
-        </ul>
+        <button type="button" class="accordion-btn" onclick="toggleAccordion('terms-lottery', this)">
+          <span>দৈনিক লটারির পদ্ধতি ও শর্তাবলী দেখুন</span>
+          <span>+</span>
+        </button>
+        <div id="terms-lottery" class="accordion-panel">
+          <ul class="rules-list">
+            <li>৳৩০০+ জমা দিয়ে অ্যাকাউন্টে লগইন করুন এবং <strong>(প্রোফাইল &gt; পুরস্কার কেন্দ্র &gt; দাবি)</strong>-এ ক্লিক করুন।</li>
+            <li>চাকা ঘূর্ণন থেকে প্রাপ্ত বোনাস মাত্র <strong>১X বেটিং টার্নওভার</strong> সম্পন্ন করার পর উত্তোলনযোগ্য।</li>
+            <li>লটারির সুযোগ শুধুমাত্র সেদিনের জন্য বৈধ; পরের দিন স্বয়ংক্রিয়ভাবে রিসেট হবে।</li>
+            <li>iPhone 17 Pro Max বিজয়ীদের বিজয় নোটিফিকেশনের স্ক্রিনশট রেখে সঠিক ফোন নম্বর ও ডেলিভারি তথ্য প্রদান করতে হবে।</li>
+          </ul>
+        </div>
 
         <a href="http://www.bet17701.com/?r=dvn4026" target="_blank" rel="noopener noreferrer" class="btn-card-cta">
           লাকি হুইলে অংশ নিন &rarr;
@@ -715,11 +1069,18 @@
           </a>
         </div>
 
-        <ul class="rules-list">
-          <li>APP ডাউনলোড করলে ফ্রি বোনাস জিতুন, সর্বোচ্চ বোনাস: <strong>৳১,৭৭৭</strong>।</li>
-          <li>উত্তোলনের আগে <strong>৫ গুণ (5X)</strong> টার্নওভার শর্ত পূরণ করতে হবে।</li>
-          <li>ডিপোজিট ১ বার বা তার বেশি এবং টার্নওভার ৳৫০০ বা তার বেশি হতে হবে (ইলেকট্রনিক ও ফিশিং গেম)।</li>
-        </ul>
+        <button type="button" class="accordion-btn" onclick="toggleAccordion('terms-app', this)">
+          <span>অ্যাপ ইভেন্টের শর্তাবলী দেখুন</span>
+          <span>+</span>
+        </button>
+        <div id="terms-app" class="accordion-panel">
+          <ul class="rules-list">
+            <li>APP ডাউনলোড করলে ফ্রি বোনাস জিতুন, সর্বোচ্চ বোনাস: <strong>৳১,৭৭৭</strong>।</li>
+            <li>উত্তোলনের আগে <strong>৫ গুণ (5X)</strong> টার্নওভার শর্ত পূরণ করতে হবে।</li>
+            <li>ডিপোজিট ১ বার বা তার বেশি এবং টার্নওভার ৳৫০০ বা তার বেশি হতে হবে (শুধুমাত্র ইলেকট্রনিক ও ফিশিং গেম)।</li>
+            <li>প্রতিদিন লগইন করলে ফ্রি রেড প্যাকেট পাওয়ার সুযোগ রয়েছে।</li>
+          </ul>
+        </div>
 
         <a href="http://www.bet17701.com/?r=dvn4026" target="_blank" rel="noopener noreferrer" class="btn-card-cta">
           অ্যাপ বোনাস সংগ্রহ করুন &rarr;
@@ -736,6 +1097,13 @@
         <span class="section-tag">২৪/৭ ভিআইপি সাপোর্ট</span>
         <h2>ম্যানেজারের সাথে সরাসরি যোগাযোগ</h2>
         <p>যেকোনো বোনাস, অ্যাকাউন্ট সহায়তা বা এজেন্ট/ভিআইপি তথ্যের জন্য সরাসরি ম্যানেজারকে মেসেজ করুন।</p>
+      </div>
+
+      <div class="inquiry-box">
+        <p><strong>রেডি মেসেজ:</strong> "হ্যালো ম্যানেজার, আমি Bet177 VIP বোনাস ও অফার সম্পর্কে জানতে চাই। ইনভাইট কোড: DVN4026"</p>
+        <button type="button" class="copy-mini-btn" onclick="copyText('হ্যালো ম্যানেজার, আমি Bet177 VIP বোনাস ও অফার সম্পর্কে জানতে চাই। ইনভাইট কোড: DVN4026', 'ম্যানেজার মেসেজ কপি হয়েছে!')">
+          মেসেজ কপি করুন
+        </button>
       </div>
 
       <div class="contact-grid">
@@ -795,6 +1163,16 @@
     </div>
   </footer>
 
+  <!-- Sticky Mobile Action Bar -->
+  <div class="sticky-mobile-bar">
+    <a href="http://www.bet17701.com/?r=dvn4026" target="_blank" rel="noopener noreferrer" class="sticky-btn-main">
+      সাইটে প্রবেশ করুন &rarr;
+    </a>
+    <a href="#manager-contact" class="sticky-btn-support">
+      ম্যানেজার
+    </a>
+  </div>
+
   <div id="toast" class="toast">কপি সম্পন্ন হয়েছে!</div>
 
   <script>
@@ -807,12 +1185,25 @@
     const countdownEl = document.getElementById('countdown');
 
     setInterval(() => {
-      if (secondsLeft <= 0) secondsLeft = 15 * 60;
-      secondsLeft--;
-      const mins = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
-      const secs = String(secondsLeft % 60).padStart(2, '0');
-      countdownEl.textContent = toBengaliDigits(mins + ':' + secs);
+      if (secondsLeft > 0) {
+        secondsLeft--;
+        const mins = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+        const secs = String(secondsLeft % 60).padStart(2, '0');
+        countdownEl.textContent = toBengaliDigits(mins + ':' + secs);
+      } else {
+        countdownEl.textContent = 'সক্রিয়';
+      }
     }, 1000);
+
+    function toggleAccordion(panelId, btnEl) {
+      const panel = document.getElementById(panelId);
+      const isOpen = panel.classList.contains('open');
+      panel.classList.toggle('open');
+      const iconSpan = btnEl.querySelectorAll('span')[1];
+      if (iconSpan) {
+        iconSpan.textContent = isOpen ? '+' : '−';
+      }
+    }
 
     function copyText(text, message) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
